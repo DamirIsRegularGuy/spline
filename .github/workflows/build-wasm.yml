@@ -31,7 +31,7 @@ jobs:
         run: |
           mkdir -p build
           cd build
-          qmake ../BSpline/BSpline.pro
+          qmake ../BSpline/BSpline/BSpline.pro
           make -j2
 
       - name: Upload build
