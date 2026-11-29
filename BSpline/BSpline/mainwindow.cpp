@@ -85,10 +85,10 @@ void MainWindow::setCoordinates() {
     ymax = ymin + dy;
 
     QString txt;
-    txt.sprintf("%.1f", ymin);
+    txt = QString::asprintf("%.1f", ymin);
     ui->ymin->setText(txt);
 
-    txt.sprintf("%.1f", ymax);
+    txt = QString::asprintf("%.1f", ymax);
     ui->ymax->setText(txt);
 
     drawArea->setCoordinates(xmin, xmax, ymin, ymax);
@@ -100,16 +100,16 @@ void MainWindow::showCoordRange(
     double ymin, double ymax
 ) {
     QString txt;
-    txt.sprintf("%.1f", xmin);
+    txt = QString::asprintf("%.1f", xmin);
     ui->xmin->setText(txt);
 
-    txt.sprintf("%.1f", xmax);
+    txt = QString::asprintf("%.1f", xmax);
     ui->xmax->setText(txt);
 
-    txt.sprintf("%.1f", ymin);
+    txt = QString::asprintf("%.1f", ymin);
     ui->ymin->setText(txt);
 
-    txt.sprintf("%.1f", ymax);
+    txt = QString::asprintf("%.1f", ymax);
     ui->ymax->setText(txt);
 }
 
