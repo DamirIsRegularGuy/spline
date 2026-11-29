@@ -1,0 +1,21 @@
+Bezier Spline                                 ‰   ‰
+============================================= ‰   ‰
+Qt project                                    ‰   ‰BSpline.pro
+class CyclicExtMatrix                         ‰   ‰cyclicmatrix.h
+    Implementation                            ‰   ‰cyclicmatrix.cpp
+        For instantiation                     ‰   ‰cyclicimpl.cpp
+Bezier Contour                                ‰   ‰bcontour.h
+    Implementation                            ‰   ‰bcontour.cpp
+                                              ‰   ‰
+Draw Area                                     ‰   ‰drawarea.h
+    Implementation                            ‰   ‰drawarea.cpp
+                                              ‰   ‰
+mainwindow.h                                  ‰   ‰mainwindow.h
+mainwindow.cpp                                ‰   ‰mainwindow.cpp
+                                              ‰   ‰
+Form                                          ‰   ‰mainwindow.ui
+                                              ‰   ‰
+r2geom                                        ‰   ‰r2geom.h
+    Implementation                            ‰   ‰r2geom.cpp
+R2Graph                                       ‰   ‰R2Graph.h
+    Implementation                            ‰   ‰R2Graph.cpp
