@@ -31,11 +31,11 @@ jobs:
         run: |
           mkdir -p build
           cd build
-          qmake ../Parabola1/Parabola.pro
+          qmake ../BSpline\BSpline.pro
           make -j2
 
       - name: Upload build
         uses: actions/upload-artifact@v4
         with:
-          name: Parabola1-wasm
+          name: BSpline-wasm
           path: build/
