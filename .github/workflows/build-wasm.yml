@@ -1,41 +1,52 @@
-
-name: Build Parabola1 for WebAssembly
-
+name: Deploy to GitHub Pages
 on:
   workflow_dispatch:
   push:
     branches: [main]
-
+permissions:
+  contents: read
+  pages: write
+  id-token: write
 jobs:
   build:
-    runs-on: ubuntu-22.04
-
+    runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Install Emscripten
-        uses: mymindstorm/setup-emsdk@v14
-        with:
-          version: 3.1.56
-
-      - name: Install Qt
+      - uses: actions/checkout@v4
+      - name: Qt (host)
         uses: jurplel/install-qt-action@v4
         with:
-          version: 6.8.3
+          version: '6.7.3'
+      - run: echo "QT_HOST_PATH=$QT_ROOT_DIR" >> $GITHUB_ENV
+      - name: Qt (WebAssembly)
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.7.3'
           host: all_os
           target: wasm
           arch: wasm_singlethread
-
+      - uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: 3.1.50
       - name: Build
         run: |
-          mkdir -p build
-          cd build
-          qmake ../BSpline/BSpline/BSpline.pro
+          chmod -R +x "$QT_ROOT_DIR/bin"
+          mkdir build && cd build
+          "$QT_ROOT_DIR/bin/qmake" ../BSpline/BSpline/BSpline.pro CONFIG+=release
           make -j2
-
-      - name: Upload build
-        uses: actions/upload-artifact@v4
+      - name: Package
+        run: |
+          mkdir dist
+          cp build/*.js build/*.wasm build/*.svg dist/
+          cp build/*.html dist/index.html
+      - uses: actions/upload-pages-artifact@v3
         with:
-          name: BSpline-wasm
-          path: build/
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
